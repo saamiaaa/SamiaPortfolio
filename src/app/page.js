@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import TopMenuBar from "@/components/TopMenuBar";
-import DesktopHome from "@/components/DesktopHome";
+import CursorCharm from "@/components/CursorCharm";
+import LandingPage from "@/components/LandingPage";
 import ProjectWindow from "@/components/ProjectWindow";
 import SectionWindow from "@/components/SectionWindow";
 import ProjectDock from "@/components/ProjectDock";
@@ -17,6 +18,7 @@ export default function HomePage() {
   const handleGoHome = () => {
     setActiveProject(null);
     setActiveSection(null);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleOpenProject = (project) => {
@@ -31,6 +33,9 @@ export default function HomePage() {
 
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden bg-gradient-to-br from-[#f8f3ee] via-[#f5cfc3]/55 to-[#e7b5dc]/45 flex flex-col justify-between pt-14 pb-28 px-4">
+      {/* Swinging Cursor Charm */}
+      <CursorCharm />
+
       {/* Soft Decorative Wallpaper Orbs */}
       <div className="pointer-events-none fixed -top-24 -left-24 w-96 h-96 rounded-full bg-[#f5cfc3]/50 blur-3xl" />
       <div className="pointer-events-none fixed top-1/3 -right-24 w-96 h-96 rounded-full bg-[#e7b5dc]/40 blur-3xl" />
@@ -42,7 +47,7 @@ export default function HomePage() {
         onOpenSpotlight={() => setIsSpotlightOpen(true)}
       />
 
-      {/* Center Desktop Workspace */}
+      {/* Main Content Area: Landing Page OR Traffic-Light macOS Window */}
       <section className="relative z-10 flex-1 flex items-center justify-center my-auto py-4">
         <AnimatePresence mode="wait">
           {activeProject ? (
@@ -59,10 +64,10 @@ export default function HomePage() {
               onOpenProject={handleOpenProject}
             />
           ) : (
-            <DesktopHome
-              key="desktop-home"
-              onSelectSection={handleSelectSection}
-              onOpenProject={handleOpenProject}
+            <LandingPage
+              key="landing-page"
+              onOpenSection={handleSelectSection}
+              onOpenAllProjects={() => handleSelectSection("projects")}
             />
           )}
         </AnimatePresence>
