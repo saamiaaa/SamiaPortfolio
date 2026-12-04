@@ -71,10 +71,10 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
   return (
     <header
       ref={navRef}
-      className="fixed top-0 left-0 right-0 z-50 h-8 px-3 flex items-center justify-between bg-[#fffaf6]/75 backdrop-blur-xl border-b border-[#b98681]/25 text-[12.5px] text-[#2c2827] select-none"
+      className="fixed top-0 left-0 right-0 z-50 h-8 px-3 flex items-center justify-between bg-[#fffaf6]/75 backdrop-blur-xl border-b border-[#b98681]/25 text-[12.5px] text-[#2c2827] select-none overflow-visible"
     >
       {/* Left Side: S Logo + Bold Portfolio + Sections */}
-      <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-1 min-w-0">
         <button
           onClick={() => {
             setActivePopover(null);
@@ -91,7 +91,7 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
           <span className="font-bold tracking-tight">Portfolio</span>
         </button>
 
-        <nav className="hidden md:flex items-center gap-0.5">
+        <nav className="hidden lg:flex items-center gap-0.5">
           {MENU_SECTIONS.map((item) => (
             <button
               key={item.id}
@@ -105,11 +105,11 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
             </button>
           ))}
 
-          {/* More Dropdown for Certifications, Honors/Awards, Languages */}
+          {/* More Dropdown */}
           <div className="relative">
             <button
               onClick={() => togglePopover("more")}
-              className={`flex items-center gap-0.5 px-2 py-0.5 rounded transition cursor-pointer font-medium ${
+              className={`flex items-center gap-0.5 px-2 py-0.5 rounded transition cursor-pointer font-medium whitespace-nowrap ${
                 activePopover === "more" ? "bg-[#c88a84]/20" : "hover:bg-[#c88a84]/15"
               }`}
             >
@@ -117,7 +117,7 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
             </button>
 
             {activePopover === "more" && (
-              <div className="absolute left-0 mt-1.5 w-44 rounded-xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/30 shadow-lg py-1.5 z-50">
+              <div className="absolute left-0 top-full mt-1.5 w-48 rounded-xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/35 shadow-xl py-1.5 z-[70]">
                 {MORE_SECTIONS.map((item) => (
                   <button
                     key={item.id}
@@ -125,7 +125,7 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
                       setActivePopover(null);
                       onSelectSection(item.id);
                     }}
-                    className="w-full text-left px-3 py-1.5 text-[12.5px] font-medium hover:bg-[#f4d6d9]/60 transition cursor-pointer"
+                    className="w-full text-left px-3.5 py-1.5 text-[12.5px] font-medium hover:bg-[#f4d6d9]/65 transition cursor-pointer"
                   >
                     {item.label}
                   </button>
@@ -150,16 +150,16 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             <Wifi className="w-3 h-3 text-[#2c2827]/80 hidden sm:inline" />
-            <span className="text-[11.5px] font-semibold hidden lg:inline">
+            <span className="text-[11.5px] font-semibold hidden xl:inline">
               {CONTACT_INFO.status}
             </span>
           </button>
 
           {activePopover === "airdrop" && (
-            <div className="absolute right-0 mt-2 w-72 rounded-2xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/35 shadow-xl p-4 z-50">
+            <div className="absolute right-0 top-full mt-2 w-72 rounded-2xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/35 shadow-xl p-4 z-[70]">
               <div className="flex items-center gap-3 mb-3">
                 <img
-                  src="/images/avatar.jpeg"
+                  src="/images/sam.jpg"
                   alt={CONTACT_INFO.name}
                   className="w-11 h-11 rounded-full object-cover border border-[#c88a84]"
                 />
@@ -240,11 +240,11 @@ export default function TopMenuBar({ onSelectSection, onGoHome, onOpenSpotlight 
             }`}
             title="View Notifications"
           >
-            {dateTime || "Fri Dec 4  3:08 PM"}
+            {dateTime || "Fri Dec 4  10:47 PM"}
           </button>
 
           {activePopover === "notifications" && (
-            <div className="absolute right-0 mt-2 w-80 rounded-2xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/35 shadow-xl p-3.5 z-50">
+            <div className="absolute right-0 top-full mt-2 w-80 rounded-2xl bg-[#fffaf6]/95 backdrop-blur-xl border border-[#b98681]/35 shadow-xl p-3.5 z-[70]">
               <div className="flex items-center justify-between mb-2.5 px-1">
                 <span className="font-bold text-xs flex items-center gap-1.5">
                   <Bell className="w-3.5 h-3.5 text-[#c88a84]" /> Notification Center

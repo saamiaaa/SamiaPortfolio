@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   FileText,
   Download,
@@ -10,7 +10,6 @@ import {
   Pause,
   Play,
   Sparkles,
-  GraduationCap,
   Mail,
   ExternalLink,
   Layers,
@@ -31,41 +30,69 @@ const CAROUSEL_PHOTOS = [
   { src: "/images/11.jpg", caption: "Event kit & milestone keepsake" },
 ];
 
+const TINY_PARTICLES = [
+  { top: "8%", left: "6%", size: 5, color: "#c88a84", factor: 18 },
+  { top: "14%", left: "88%", size: 6, color: "#b67fb3", factor: -22 },
+  { top: "28%", left: "16%", size: 4, color: "#e09f68", factor: 26 },
+  { top: "36%", left: "78%", size: 5, color: "#d47b96", factor: -16 },
+  { top: "52%", left: "10%", size: 6, color: "#c88a84", factor: 20 },
+  { top: "58%", left: "92%", size: 4, color: "#b67fb3", factor: -24 },
+  { top: "72%", left: "22%", size: 5, color: "#d47b96", factor: 15 },
+  { top: "78%", left: "82%", size: 6, color: "#e09f68", factor: -19 },
+  { top: "20%", left: "48%", size: 4, color: "#c88a84", factor: 12 },
+  { top: "45%", left: "54%", size: 5, color: "#b67fb3", factor: -14 },
+  { top: "66%", left: "50%", size: 4, color: "#e09f68", factor: 17 },
+  { top: "88%", left: "45%", size: 5, color: "#c88a84", factor: -12 },
+];
+
+const CAROUSEL_PARTICLES = [
+  { top: "-10px", left: "8%", size: 7, color: "#c88a84", dx: 14, dy: -10, dur: 3.4 },
+  { top: "18%", left: "-12px", size: 6, color: "#b67fb3", dx: -12, dy: 12, dur: 3.8 },
+  { bottom: "16%", left: "-10px", size: 8, color: "#e09f68", dx: 10, dy: 14, dur: 4.1 },
+  { bottom: "-10px", left: "24%", size: 6, color: "#d47b96", dx: -14, dy: -10, dur: 3.6 },
+  { top: "-12px", left: "52%", size: 6, color: "#b67fb3", dx: 12, dy: -12, dur: 4.0 },
+  { top: "-10px", right: "14%", size: 7, color: "#e09f68", dx: -12, dy: -12, dur: 3.5 },
+  { top: "24%", right: "-12px", size: 6, color: "#c88a84", dx: 12, dy: 12, dur: 3.9 },
+  { bottom: "20%", right: "-10px", size: 8, color: "#d47b96", dx: -12, dy: 10, dur: 3.7 },
+  { bottom: "-10px", right: "22%", size: 6, color: "#c88a84", dx: 14, dy: 10, dur: 4.2 },
+];
+
 const RESUME_MILESTONES = [
   {
     id: "education",
-    badge: "Academic Track",
-    title: "B.Sc. in CSE — East Delta University",
-    detail: "Chattogram, Bangladesh • Maintaining a 3.5+ CGPA every tri-semester.",
+    badge: "Education & CGPA",
+    title: "B.Sc. in CSE — East Delta University (2025 – Present)",
+    detail:
+      "Chattogram, Bangladesh • Maintaining a 3.5+ CGPA (3.84/4.00) and active as a Sub-Executive Member in the Robotics Club.",
   },
   {
     id: "hackathons",
-    badge: "Hackathons & AI",
-    title: "Full-Stack & AI Hackathon Builds",
+    badge: "AI & Full-Stack Builds",
+    title: "DengueSense & Onkur.",
     detail:
-      "Built platforms like Onkur. and DengueSense combining web apps, AI/ML workflows, and rapid prototyping.",
+      "Built an AI dengue outbreak forecasting platform across 60 wards and Onkur., a student career & opportunity hub.",
   },
   {
-    id: "robotics-games",
-    badge: "Hardware, Games & UI/UX",
-    title: "ESP32 Robotics, Java Games & Interface Design",
+    id: "achievements",
+    badge: "Recognition & Leadership",
+    title: "Prompt War 1st Runner-Up, Debate & Leadership",
     detail:
-      "Created custom-shelled ESP32 bots, Java Swing café simulation games, and Figma/Behance UI/UX case studies.",
+      "Placed 1st Runner-Up in Prompt War, 3rd in English debate on UN Veto Power, led a March Past team, and attended CMU-Q MindCraft.",
   },
   {
     id: "opportunities",
     badge: "Open Now",
     title: "Exploring Internships & Entry-Level Roles",
     detail:
-      "Eager to contribute across software engineering, full-stack development, UI/UX design, and AI projects.",
+      "Ready to contribute across front-end/full-stack engineering, UI/UX design, and AI-powered applications.",
   },
 ];
 
 const ORBIT_CHARMS = [
-  { symbol: "♡", className: "-top-3 -left-3 text-lg text-[#c88a84]", factorX: 16, factorY: 14 },
-  { symbol: "✦", className: "-top-2 -right-3 text-base text-[#b67fb3]", factorX: -18, factorY: 12 },
-  { symbol: "★", className: "bottom-3 -left-4 text-sm text-[#e09f68]", factorX: 14, factorY: -16 },
-  { symbol: "✿", className: "-bottom-2 right-1 text-base text-[#d47b96]", factorX: -15, factorY: -14 },
+  { symbol: "♡", className: "-top-3 -left-3 text-xl text-[#c88a84]", factorX: 18, factorY: 16 },
+  { symbol: "✦", className: "-top-2 -right-3 text-lg text-[#b67fb3]", factorX: -20, factorY: 14 },
+  { symbol: "★", className: "bottom-3 -left-4 text-base text-[#e09f68]", factorX: 16, factorY: -18 },
+  { symbol: "✿", className: "-bottom-2 right-1 text-lg text-[#d47b96]", factorX: -17, factorY: -16 },
 ];
 
 function shuffleArray(arr) {
@@ -78,7 +105,7 @@ function shuffleArray(arr) {
 }
 
 export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
-  const heroRef = useRef(null);
+  const containerRef = useRef(null);
   const [cursorNorm, setCursorNorm] = useState({ x: 0, y: 0 });
   const [isHoveringAvatar, setIsHoveringAvatar] = useState(false);
 
@@ -95,21 +122,21 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
     if (isPaused || shuffledSlides.length === 0) return;
     const interval = setInterval(() => {
       setSlideIndex((prev) => (prev + 1) % shuffledSlides.length);
-    }, 3400);
+    }, 3200);
     return () => clearInterval(interval);
   }, [isPaused, shuffledSlides.length]);
 
-  const handleHeroMouseMove = (e) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
+  const handleMouseMove = (e) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const x = Math.max(-1, Math.min(1, (e.clientX - cx) / 340));
-    const y = Math.max(-1, Math.min(1, (e.clientY - cy) / 340));
+    const x = Math.max(-1, Math.min(1, (e.clientX - cx) / 420));
+    const y = Math.max(-1, Math.min(1, (e.clientY - cy) / 420));
     setCursorNorm({ x, y });
   };
 
-  const handleHeroMouseLeave = () => {
+  const handleMouseLeave = () => {
     setCursorNorm({ x: 0, y: 0 });
     setIsHoveringAvatar(false);
   };
@@ -124,39 +151,69 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
     );
   };
 
+  const total = shuffledSlides.length;
+  const prevIndex = total ? (slideIndex - 1 + total) % total : 0;
+  const nextIndex = total ? (slideIndex + 1) % total : 0;
+
   const resumeHref = encodeURI("/Samia Akhter Resume.pdf");
-  const currentSlide = shuffledSlides[slideIndex] || CAROUSEL_PHOTOS[0];
+  const glassCardClass =
+    "relative z-10 rounded-[28px] bg-[#fffaf6]/55 backdrop-blur-2xl border border-white/70 shadow-[0_12px_36px_rgba(44,40,39,0.08)] p-6 sm:p-8";
 
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-20 sm:space-y-24 pt-4 pb-8">
+    <div
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full max-w-5xl mx-auto space-y-20 sm:space-y-24 pt-4 pb-8"
+    >
+      {/* Tiny Cursor-Reactive Particles Behind Glass Cards */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      >
+        {TINY_PARTICLES.map((p, i) => (
+          <motion.span
+            key={i}
+            animate={{
+              x: cursorNorm.x * p.factor,
+              y: cursorNorm.y * p.factor,
+            }}
+            transition={{ type: "spring", stiffness: 120, damping: 18 }}
+            style={{
+              top: p.top,
+              left: p.left,
+              width: p.size,
+              height: p.size,
+              backgroundColor: p.color,
+            }}
+            className="absolute rounded-full opacity-55"
+          />
+        ))}
+      </div>
+
       {/* 1. HERO SECTION */}
       <section
         id="hero"
-        ref={heroRef}
-        onMouseMove={handleHeroMouseMove}
-        onMouseLeave={handleHeroMouseLeave}
-        className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center py-4 sm:py-8"
+        className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center py-4 sm:py-8"
       >
-        {/* Left: sam.jpg with Cursor Motion + Orbiting Love/Star/Cute Charms */}
+        {/* Left: Larger sam.jpg + Cursor Motion + Orbiting Cute Charms */}
         <div className="md:col-span-5 flex flex-col items-center justify-center">
           <div
             onMouseEnter={() => setIsHoveringAvatar(true)}
             onMouseLeave={() => setIsHoveringAvatar(false)}
             className="relative p-3"
           >
-            {/* Soft Aura Glow Behind Portrait */}
             <motion.div
               animate={{
-                scale: isHoveringAvatar ? 1.12 : 1,
-                opacity: isHoveringAvatar ? 0.95 : 0.72,
-                x: cursorNorm.x * 14,
-                y: cursorNorm.y * 14,
+                scale: isHoveringAvatar ? 1.14 : 1,
+                opacity: isHoveringAvatar ? 0.95 : 0.75,
+                x: cursorNorm.x * 16,
+                y: cursorNorm.y * 16,
               }}
               transition={{ type: "spring", stiffness: 160, damping: 20 }}
-              className="absolute inset-1 rounded-[32px] bg-gradient-to-tr from-[#f5cfc3] via-[#e7b5dc]/75 to-[#f4d6d9] blur-xl pointer-events-none"
+              className="absolute inset-1 rounded-[34px] bg-gradient-to-tr from-[#f5cfc3] via-[#e7b5dc]/80 to-[#f4d6d9] blur-xl pointer-events-none"
             />
 
-            {/* Orbiting Cute Charms Around sam.jpg */}
             {ORBIT_CHARMS.map((charm, idx) => (
               <motion.span
                 key={idx}
@@ -164,11 +221,11 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
                 animate={{
                   x:
                     cursorNorm.x * charm.factorX +
-                    (isHoveringAvatar ? Math.sin(idx * 1.7) * 8 : 0),
+                    (isHoveringAvatar ? Math.sin(idx * 1.7) * 9 : 0),
                   y:
                     cursorNorm.y * charm.factorY +
-                    (isHoveringAvatar ? Math.cos(idx * 1.7) * 8 : 0),
-                  scale: isHoveringAvatar ? 1.24 : 1,
+                    (isHoveringAvatar ? Math.cos(idx * 1.7) * 9 : 0),
+                  scale: isHoveringAvatar ? 1.25 : 1,
                   rotate: cursorNorm.x * 18,
                 }}
                 transition={{ type: "spring", stiffness: 210, damping: 16 }}
@@ -178,11 +235,10 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               </motion.span>
             ))}
 
-            {/* Portrait Image (sam.jpg) */}
             <motion.div
               animate={{
-                x: cursorNorm.x * 10,
-                y: cursorNorm.y * 10,
+                x: cursorNorm.x * 12,
+                y: cursorNorm.y * 12,
                 rotateY: cursorNorm.x * 10,
                 rotateX: -cursorNorm.y * 8,
               }}
@@ -192,15 +248,15 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               <img
                 src="/images/sam.jpg"
                 alt="Samia Akhter"
-                className="w-60 h-60 sm:w-68 sm:h-68 object-cover rounded-[28px] border-2 border-white shadow-[0_18px_40px_rgba(44,40,39,0.16)]"
+                className="w-64 h-64 sm:w-80 sm:h-80 object-cover rounded-[30px] border-2 border-white shadow-[0_20px_44px_rgba(44,40,39,0.18)]"
               />
             </motion.div>
           </div>
         </div>
 
-        {/* Right: Bold Name, Role Line, Cute Italic Tagline, Animated Resume CTA */}
+        {/* Right: Bold Name, Role Line, Cute Italic Tagline, Animated Buttons */}
         <div className="md:col-span-7 space-y-4 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffaf6]/90 border border-[#b98681]/35 text-xs font-bold text-[#2c2827] shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffaf6]/80 backdrop-blur-md border border-white/70 text-xs font-bold text-[#2c2827] shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-[#c88a84]" />
             <span>{CONTACT_INFO.status}</span>
           </div>
@@ -242,7 +298,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 360, damping: 20 }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#fffaf6]/90 border border-[#b98681]/45 text-[#2c2827] text-sm font-bold shadow-xs hover:bg-[#f4d6d9]/60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#fffaf6]/80 backdrop-blur-md border border-white/80 text-[#2c2827] text-sm font-bold shadow-xs hover:bg-[#f4d6d9]/65 cursor-pointer"
             >
               <Layers className="w-4 h-4 text-[#c88a84]" />
               <span>Explore All Projects</span>
@@ -251,13 +307,13 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
         </div>
       </section>
 
-      {/* 2. BRIEF ABOUT ME & EDUCATION */}
-      <section id="about-brief" className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <div className="md:col-span-7 rounded-[26px] bg-[#fffaf6]/85 backdrop-blur-xl border border-[#b98681]/30 p-6 sm:p-8 shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
+      {/* 2. BRIEF ABOUT ME (INCLUDES EDUCATION BRIEFLY INSIDE) */}
+      <section id="about-brief" className={glassCardClass}>
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2">
             <h2
               style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-              className="text-2xl font-black text-[#2c2827]"
+              className="text-2xl sm:text-3xl font-black text-[#2c2827]"
             >
               About Me
             </h2>
@@ -274,55 +330,18 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
 
           <p className="text-sm sm:text-[15px] text-[#2c2827] leading-relaxed">
             Hi, I’m Samia Akhter—a Computer Science &amp; Engineering student at
-            East Delta University in Chattogram, Bangladesh. I love exploring
-            different corners of tech through playful experiments and cute
-            creative touches, spanning hackathons, personal builds, and
-            robotics bootcamps while keeping an eye out for internships and
-            entry-level roles.
+            East Delta University in Chattogram, Bangladesh, maintaining a{" "}
+            <span className="font-bold text-[#b36c66]">3.5+ CGPA</span> across
+            tri-semesters while diving into hackathons, personal builds, and
+            robotics bootcamps. I love exploring diverse fields of tech with
+            playful experiments and cute creative touches as I look for
+            internship and entry-level opportunities.
           </p>
-        </div>
-
-        <div className="md:col-span-5 rounded-[26px] bg-[#fffaf6]/85 backdrop-blur-xl border border-[#b98681]/30 p-6 sm:p-8 shadow-sm space-y-3 flex flex-col justify-between">
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <h2
-                style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
-                className="text-xl font-black text-[#2c2827] flex items-center gap-2"
-              >
-                <GraduationCap className="w-5 h-5 text-[#c88a84]" />
-                <span>Education</span>
-              </h2>
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => onOpenSection("education")}
-                className="text-xs font-bold text-[#c88a84] hover:underline cursor-pointer"
-              >
-                Details →
-              </motion.button>
-            </div>
-
-            <p className="text-sm font-bold text-[#2c2827]">
-              B.Sc. in Computer Science &amp; Engineering
-            </p>
-            <p className="text-xs font-semibold text-[#5c514e]">
-              East Delta University • Chattogram, Bangladesh
-            </p>
-            <p className="text-sm text-[#2c2827]/90 leading-relaxed pt-1">
-              Balancing tri-semester coursework steadily with a{" "}
-              <span className="font-bold text-[#c88a84]">3.5+ CGPA</span>{" "}
-              every semester alongside hands-on building.
-            </p>
-          </div>
         </div>
       </section>
 
-      {/* 3. MOMENTS OF APPRECIATION CAROUSEL (RANDOMIZED 1–11) */}
-      <section
-        id="moments-carousel"
-        className="rounded-[28px] bg-[#fffaf6]/85 backdrop-blur-xl border border-[#b98681]/30 p-6 sm:p-8 shadow-sm space-y-6"
-      >
+      {/* 3. MOMENTS OF APPRECIATION MULTI-CARD CAROUSEL + ORBITING PARTICLES */}
+      <section id="moments-carousel" className={`${glassCardClass} space-y-6`}>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-center sm:text-left">
           <div>
             <h2
@@ -342,8 +361,8 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={prevSlide}
-              aria-label="Previous photo"
-              className="p-2.5 rounded-xl bg-[#f8f3ee] hover:bg-[#f4d6d9]/70 border border-[#b98681]/30 text-[#2c2827] cursor-pointer"
+              aria-label="Previous slide"
+              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </motion.button>
@@ -353,7 +372,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? "Play carousel" : "Pause carousel"}
-              className="p-2.5 rounded-xl bg-[#f8f3ee] hover:bg-[#f4d6d9]/70 border border-[#b98681]/30 text-[#2c2827] cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               {isPaused ? (
                 <Play className="w-4 h-4 text-[#c88a84]" />
@@ -366,38 +385,129 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}
               onClick={nextSlide}
-              aria-label="Next photo"
-              className="p-2.5 rounded-xl bg-[#f8f3ee] hover:bg-[#f4d6d9]/70 border border-[#b98681]/30 text-[#2c2827] cursor-pointer"
+              aria-label="Next slide"
+              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </motion.button>
           </div>
         </div>
 
-        {/* Stage */}
+        {/* Multi-Card Center Focus Stage + Particles Moving Around It */}
         <div
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="relative h-72 sm:h-96 w-full rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25 overflow-hidden flex items-center justify-center"
+          className="relative"
         >
-          <AnimatePresence mode="wait">
-            <motion.img
-              key={`${currentSlide.src}-${slideIndex}`}
-              src={currentSlide.src}
-              alt={currentSlide.caption}
-              initial={{ opacity: 0, scale: 0.96 }}
+          {/* Animated Particles Moving Around the Carousel */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed sm:absolute inset-0 z-20 overflow-visible"
+          >
+            {CAROUSEL_PARTICLES.map((pt, idx) => (
+              <motion.span
+                key={idx}
+                animate={{
+                  x: [0, pt.dx + cursorNorm.x * 10, 0],
+                  y: [0, pt.dy + cursorNorm.y * 10, 0],
+                  scale: [1, 1.35, 1],
+                  opacity: [0.45, 0.85, 0.45],
+                }}
+                transition={{
+                  duration: pt.dur,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                style={{
+                  top: pt.top,
+                  left: pt.left,
+                  right: pt.right,
+                  bottom: pt.bottom,
+                  width: pt.size,
+                  height: pt.size,
+                  backgroundColor: pt.color,
+                }}
+                className="absolute rounded-full shadow-[0_0_8px_rgba(200,138,132,0.45)]"
+              />
+            ))}
+          </div>
+
+          <div className="relative h-72 sm:h-96 w-full rounded-2xl bg-[#fffaf6]/45 border border-white/75 overflow-hidden flex items-center justify-center px-3 sm:px-6">
+            {/* Left Peek Card */}
+            {total > 1 && (
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="View previous photo"
+                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] -ml-8 mr-3 rounded-2xl bg-[#fffaf6]/50 border border-white/70 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
+              >
+                <img
+                  src={shuffledSlides[prevIndex]?.src}
+                  alt={shuffledSlides[prevIndex]?.caption}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            )}
+
+            {/* Center Featured Card */}
+            <motion.div
+              key={`${shuffledSlides[slideIndex]?.src}-${slideIndex}`}
+              initial={{ opacity: 0.4, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 1.02 }}
-              transition={{ duration: 0.35 }}
-              className="max-h-full max-w-full object-contain p-3"
-            />
-          </AnimatePresence>
+              transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              className="w-full sm:w-3/5 h-[88%] rounded-2xl bg-[#fffaf6]/80 border-2 border-white shadow-[0_14px_32px_rgba(44,40,39,0.14)] overflow-hidden flex items-center justify-center z-10 shrink-0"
+            >
+              <img
+                src={shuffledSlides[slideIndex]?.src}
+                alt={shuffledSlides[slideIndex]?.caption}
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+
+            {/* Right Peek Card */}
+            {total > 1 && (
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="View next photo"
+                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] ml-3 -mr-8 rounded-2xl bg-[#fffaf6]/50 border border-white/70 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
+              >
+                <img
+                  src={shuffledSlides[nextIndex]?.src}
+                  alt={shuffledSlides[nextIndex]?.caption}
+                  className="w-full h-full object-cover"
+                />
+              </button>
+            )}
+
+            {/* Floating Left & Right Arrow Buttons on Carousel Edges */}
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={prevSlide}
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#fffaf6]/85 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-[#f4d6d9] cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </motion.button>
+
+            <motion.button
+              type="button"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.92 }}
+              onClick={nextSlide}
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#fffaf6]/85 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-[#f4d6d9] cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </motion.button>
+          </div>
         </div>
 
-        {/* Caption & Dots */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs sm:text-sm font-semibold text-[#5c514e]">
-            {currentSlide.caption}
+            {shuffledSlides[slideIndex]?.caption}
           </p>
           <div className="flex items-center gap-1.5 flex-wrap justify-center">
             {shuffledSlides.map((_, idx) => (
@@ -418,10 +528,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
       </section>
 
       {/* 4. INTERACTIVE HIGHLIGHTED MILESTONE RESUME CARD */}
-      <section
-        id="resume-preview"
-        className="rounded-[28px] bg-[#fffaf6]/85 backdrop-blur-xl border border-[#b98681]/30 p-6 sm:p-8 shadow-sm space-y-6"
-      >
+      <section id="resume-preview" className={`${glassCardClass} space-y-6`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2
@@ -431,7 +538,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               Resume Highlights
             </h2>
             <p className="text-xs sm:text-sm text-[#5c514e] mt-0.5">
-              Hover or click any milestone to spotlight it, or grab the full PDF.
+              Hover or click any milestone to highlight it, or download the resume PDF.
             </p>
           </div>
 
@@ -475,13 +582,13 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
                   scale: isActive ? 1.015 : 1,
                 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className={`text-left p-4 sm:p-5 rounded-2xl border transition cursor-pointer ${
+                className={`text-left p-4 sm:p-5 rounded-2xl border backdrop-blur-md transition cursor-pointer ${
                   isActive
-                    ? "bg-[#f4d6d9]/55 border-[#c88a84] shadow-md"
-                    : "bg-[#f8f3ee]/85 border-[#b98681]/25 hover:border-[#c88a84]/60"
+                    ? "bg-[#fffaf6]/85 border-[#c88a84] shadow-md"
+                    : "bg-[#fffaf6]/45 border-white/70 hover:border-[#c88a84]/60"
                 }`}
               >
-                <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#fffaf6] border border-[#b98681]/30 text-[#b36c66] mb-2">
+                <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f4d6d9]/80 text-[#b36c66] mb-2">
                   {item.badge}
                 </span>
                 <h3
@@ -500,10 +607,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
       </section>
 
       {/* 5. FOOTER (BRIEF CONTACT ME + COPYRIGHT) */}
-      <footer
-        id="footer-contact"
-        className="rounded-[26px] bg-[#fffaf6]/90 backdrop-blur-xl border border-[#b98681]/35 p-6 sm:p-8 shadow-sm space-y-6"
-      >
+      <footer id="footer-contact" className={`${glassCardClass} space-y-6`}>
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-1.5">
             <h2
@@ -535,7 +639,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               rel="noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f8f3ee] border border-[#b98681]/35 text-xs font-bold text-[#2c2827]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#fffaf6]/80 border border-white/80 text-xs font-bold text-[#2c2827]"
             >
               <span>GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -547,7 +651,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               rel="noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#f8f3ee] border border-[#b98681]/35 text-xs font-bold text-[#2c2827]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#fffaf6]/80 border border-white/80 text-xs font-bold text-[#2c2827]"
             >
               <span>Behance</span>
               <ExternalLink className="w-3.5 h-3.5" />
