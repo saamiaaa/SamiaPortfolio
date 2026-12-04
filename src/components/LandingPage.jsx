@@ -18,16 +18,16 @@ import { CONTACT_INFO } from "@/data/portfolioData";
 
 const CAROUSEL_PHOTOS = [
   { src: "/images/1.JPEG", caption: "Team brainstorming & building moments" },
-  { src: "/images/2.JPEG", caption: "Campus & tech event highlights" },
+  { src: "/images/2.JPEG", caption: "Prompt Engineering Competition" },
   { src: "/images/3.JPEG", caption: "Milestone & recognition snapshot" },
   { src: "/images/4.jpg", caption: "Award & achievement celebration" },
-  { src: "/images/5.jpg", caption: "Hands-on session & learning lab" },
-  { src: "/images/6.jpg", caption: "Project work in action" },
-  { src: "/images/7.jpg", caption: "Showcase & presentation day" },
+  { src: "/images/5.jpg", caption: "Robotics bootcamp" },
+  { src: "/images/6.jpg", caption: "Soccer bot development" },
+  { src: "/images/7.jpg", caption: "EDU AI Engineering Hackathon 2026" },
   { src: "/images/8.JPG", caption: "Collaborating & experimenting together" },
-  { src: "/images/9.jpg", caption: "Creative & coding setup snapshot" },
+  { src: "/images/9.jpg", caption: "A snapshot of my first little game on itch.io" },
   { src: "/images/10.jpg", caption: "Event pass & tech community memory" },
-  { src: "/images/11.jpg", caption: "Event kit & milestone keepsake" },
+  { src: "/images/11.jpg", caption: "Certificate and Crest" },
 ];
 
 const TINY_PARTICLES = [
@@ -63,11 +63,11 @@ const RESUME_MILESTONES = [
     badge: "Education & CGPA",
     title: "B.Sc. in CSE — East Delta University (2025 – Present)",
     detail:
-      "Chattogram, Bangladesh • Maintaining a 3.5+ CGPA (3.84/4.00) and active as a Sub-Executive Member in the Robotics Club.",
+      "Chattogram, Bangladesh • Maintaining a 3.5+ CGPA (3.84/4.00) and a Sub-Executive Member in the Robotics Club.",
   },
   {
     id: "hackathons",
-    badge: "AI & Full-Stack Builds",
+    badge: "AI/ML & Full-Stack Builds",
     title: "DengueSense & Onkur.",
     detail:
       "Built an AI dengue outbreak forecasting platform across 60 wards and Onkur., a student career & opportunity hub.",
@@ -157,7 +157,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
 
   const resumeHref = encodeURI("/Samia Akhter Resume.pdf");
   const glassCardClass =
-    "relative z-10 rounded-[28px] bg-[#fffaf6]/55 backdrop-blur-2xl border border-white/70 shadow-[0_12px_36px_rgba(44,40,39,0.08)] p-6 sm:p-8";
+    "relative z-10 rounded-[28px] bg-white/35 backdrop-blur-2xl border border-white/80 shadow-[0_8px_32px_rgba(44,40,39,0.08),inset_0_1px_1px_rgba(255,255,255,0.85)] p-6 sm:p-8";
 
   return (
     <div
@@ -256,7 +256,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
 
         {/* Right: Bold Name, Role Line, Cute Italic Tagline, Animated Buttons */}
         <div className="md:col-span-7 space-y-4 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fffaf6]/80 backdrop-blur-md border border-white/70 text-xs font-bold text-[#2c2827] shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/45 backdrop-blur-md border border-white/80 text-xs font-bold text-[#2c2827] shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-[#c88a84]" />
             <span>{CONTACT_INFO.status}</span>
           </div>
@@ -277,7 +277,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
           </p>
 
           <p className="font-display italic text-lg sm:text-xl text-[#b36c66]">
-            coding stuffs that are cute
+            coding stuffs that are cute⋆.𐙚 ̊
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
@@ -298,7 +298,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 360, damping: 20 }}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-[#fffaf6]/80 backdrop-blur-md border border-white/80 text-[#2c2827] text-sm font-bold shadow-xs hover:bg-[#f4d6d9]/65 cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/45 backdrop-blur-md border border-white/80 text-[#2c2827] text-sm font-bold shadow-xs hover:bg-white/65 cursor-pointer"
             >
               <Layers className="w-4 h-4 text-[#c88a84]" />
               <span>Explore All Projects</span>
@@ -362,7 +362,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={prevSlide}
               aria-label="Previous slide"
-              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
+              className="p-2.5 rounded-xl bg-white/45 hover:bg-white/70 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </motion.button>
@@ -372,7 +372,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsPaused((p) => !p)}
               aria-label={isPaused ? "Play carousel" : "Pause carousel"}
-              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
+              className="p-2.5 rounded-xl bg-white/45 hover:bg-white/70 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               {isPaused ? (
                 <Play className="w-4 h-4 text-[#c88a84]" />
@@ -386,7 +386,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={nextSlide}
               aria-label="Next slide"
-              className="p-2.5 rounded-xl bg-[#fffaf6]/80 hover:bg-[#f4d6d9]/75 border border-white/80 text-[#2c2827] cursor-pointer"
+              className="p-2.5 rounded-xl bg-white/45 hover:bg-white/70 border border-white/80 text-[#2c2827] cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </motion.button>
@@ -432,14 +432,14 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
             ))}
           </div>
 
-          <div className="relative h-72 sm:h-96 w-full rounded-2xl bg-[#fffaf6]/45 border border-white/75 overflow-hidden flex items-center justify-center px-3 sm:px-6">
+          <div className="relative h-72 sm:h-96 w-full rounded-2xl bg-white/30 border border-white/80 overflow-hidden flex items-center justify-center px-3 sm:px-6">
             {/* Left Peek Card */}
             {total > 1 && (
               <button
                 type="button"
                 onClick={prevSlide}
                 aria-label="View previous photo"
-                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] -ml-8 mr-3 rounded-2xl bg-[#fffaf6]/50 border border-white/70 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
+                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] -ml-8 mr-3 rounded-2xl bg-white/35 border border-white/75 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
               >
                 <img
                   src={shuffledSlides[prevIndex]?.src}
@@ -455,7 +455,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               initial={{ opacity: 0.4, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ type: "spring", stiffness: 220, damping: 24 }}
-              className="w-full sm:w-3/5 h-[88%] rounded-2xl bg-[#fffaf6]/80 border-2 border-white shadow-[0_14px_32px_rgba(44,40,39,0.14)] overflow-hidden flex items-center justify-center z-10 shrink-0"
+              className="w-full sm:w-3/5 h-[88%] rounded-2xl bg-white/60 border-2 border-white shadow-[0_14px_32px_rgba(44,40,39,0.14)] overflow-hidden flex items-center justify-center z-10 shrink-0"
             >
               <img
                 src={shuffledSlides[slideIndex]?.src}
@@ -470,7 +470,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
                 type="button"
                 onClick={nextSlide}
                 aria-label="View next photo"
-                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] ml-3 -mr-8 rounded-2xl bg-[#fffaf6]/50 border border-white/70 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
+                className="hidden sm:flex items-center justify-center w-1/4 h-[76%] ml-3 -mr-8 rounded-2xl bg-white/35 border border-white/75 overflow-hidden opacity-60 hover:opacity-85 scale-95 transition cursor-pointer shrink-0"
               >
                 <img
                   src={shuffledSlides[nextIndex]?.src}
@@ -487,7 +487,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={prevSlide}
               aria-label="Previous image"
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#fffaf6]/85 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-[#f4d6d9] cursor-pointer"
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/75 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-white/95 cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </motion.button>
@@ -498,7 +498,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               whileTap={{ scale: 0.92 }}
               onClick={nextSlide}
               aria-label="Next image"
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-[#fffaf6]/85 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-[#f4d6d9] cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/75 backdrop-blur-md border border-white shadow-md flex items-center justify-center text-[#2c2827] hover:bg-white/95 cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </motion.button>
@@ -582,13 +582,13 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
                   scale: isActive ? 1.015 : 1,
                 }}
                 transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                className={`text-left p-4 sm:p-5 rounded-2xl border backdrop-blur-md transition cursor-pointer ${
+                className={`text-left p-4 sm:p-5 rounded-2xl border backdrop-blur-xl transition cursor-pointer ${
                   isActive
-                    ? "bg-[#fffaf6]/85 border-[#c88a84] shadow-md"
-                    : "bg-[#fffaf6]/45 border-white/70 hover:border-[#c88a84]/60"
+                    ? "bg-white/65 border-white shadow-[0_8px_24px_rgba(200,138,132,0.18),inset_0_1px_0_rgba(255,255,255,0.9)]"
+                    : "bg-white/30 border-white/65 hover:bg-white/45 hover:border-white/85"
                 }`}
               >
-                <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#f4d6d9]/80 text-[#b36c66] mb-2">
+                <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/70 text-[#b36c66] mb-2">
                   {item.badge}
                 </span>
                 <h3
@@ -639,7 +639,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               rel="noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#fffaf6]/80 border border-white/80 text-xs font-bold text-[#2c2827]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/45 border border-white/80 text-xs font-bold text-[#2c2827]"
             >
               <span>GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -651,7 +651,7 @@ export default function LandingPage({ onOpenSection, onOpenAllProjects }) {
               rel="noreferrer"
               whileHover={{ scale: 1.04, y: -2 }}
               whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#fffaf6]/80 border border-white/80 text-xs font-bold text-[#2c2827]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/45 border border-white/80 text-xs font-bold text-[#2c2827]"
             >
               <span>Behance</span>
               <ExternalLink className="w-3.5 h-3.5" />
