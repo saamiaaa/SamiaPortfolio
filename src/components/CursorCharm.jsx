@@ -59,12 +59,28 @@ export default function CursorCharm() {
         animate={{ rotate: swingAngle }}
         transition={{ type: "spring", stiffness: 260, damping: 14 }}
         style={{ transformOrigin: "top center" }}
-        className="flex flex-col items-center"
+        className="relative flex flex-col items-center"
       >
-        <span className="w-px h-3 bg-[#c88a84]/60" />
-        <span className="text-sm leading-none text-[#c88a84] drop-shadow-[0_2px_6px_rgba(200,138,132,0.45)]">
-          ✦
-        </span>
+        <span className="w-px h-3 bg-[#c88a84]/55" />
+
+        {/* Soft Pastel Glow Halo */}
+        <motion.span
+          animate={{
+            scale: [1, 1.25, 1],
+            opacity: [0.45, 0.8, 0.45],
+          }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute top-3 w-5 h-5 rounded-full bg-[#f4b6c2]/70 blur-md"
+        />
+
+        {/* Cute Charm with Gentle Glow */}
+        <motion.span
+          animate={{ scale: [1, 1.08, 1] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          className="relative z-10 text-sm leading-none text-[#d47b96] drop-shadow-[0_0_8px_rgba(244,182,194,0.95)]"
+        >
+          ♡
+        </motion.span>
       </motion.div>
     </motion.div>
   );

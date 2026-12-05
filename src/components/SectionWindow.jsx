@@ -1,347 +1,327 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
-  ArrowLeft,
-  GraduationCap,
-  Code2,
+  Sparkles,
+  Bot,
+  Gamepad2,
+  Palette,
+  Feather,
   Briefcase,
-  Award,
-  Trophy,
-  FileText,
-  Languages,
-  Mail,
+  Code2,
   MapPin,
-  ExternalLink,
-  FolderGit2,
+  Download,
+  FileText,
 } from "lucide-react";
-import { CONTACT_INFO, DOCK_PROJECTS } from "@/data/portfolioData";
+import { CONTACT_INFO } from "@/data/portfolioData";
 
-const SECTION_TITLES = {
-  about: "About Me",
-  education: "Education",
-  skills: "Skills",
-  projects: "All Projects",
-  experience: "Experience",
-  certifications: "Certifications",
-  honors: "Honors & Awards",
-  resume: "Resume",
-  languages: "Languages",
-  contact: "Contact Me",
+const INTEREST_CHIPS = [
+  { label: "Building with AI", icon: Sparkles, tint: "bg-[#ead7f5]/75 text-[#6d3e8a]" },
+  { label: "Aesthetic & Fun Games", icon: Gamepad2, tint: "bg-[#d9efe6]/80 text-[#2e6b54]" },
+  { label: "Software & Full-Stack Dev", icon: Code2, tint: "bg-[#f4d6d9]/75 text-[#8c4a45]" },
+  { label: "Genesis (Soccer & Sumo Bot)", icon: Bot, tint: "bg-[#fae1c8]/80 text-[#8a5124]" },
+  { label: "Acrylic Marker Art", icon: Palette, tint: "bg-[#fde2ea]/80 text-[#8f3d58]" },
+  { label: "Story Writing", icon: Feather, tint: "bg-[#e3e8fc]/80 text-[#3c4d8a]" },
+  { label: "Internships & Entry-Level", icon: Briefcase, tint: "bg-[#f5cfc3]/75 text-[#7a3e38]" },
+];
+
+const ABOUT_PARAGRAPHS = [
+  "I’m a 2nd-year Computer Science & Engineering student driven by curiosity and a love for turning ideas into meaningful, creative builds. I’m especially excited about building things with AI and crafting games that are just as good-looking as they are fun to play—blending technical problem-solving, robotics, and emerging tech with a playful spark.",
+  "Outside of regular coursework, I spend my free time coding, experimenting with new tools, and bringing random ideas to life through personal projects. Right now, I’m designing the body shell for Genesis—my soccer and sumo bot getting ready for competition—alongside developing cozy games and bite-sized builds.",
+  "I’ve always had a soft spot for cozy, cute aesthetics, and that naturally carries over from my games and pastel apps into offline hobbies like acrylic marker art and story writing. Whether I’m sketching with markers, drafting a story, or polishing a new prototype, I love learning by making.",
+  "To me, tech is about curiosity, creativity, and steady growth—and I’m currently exploring internships and entry-level roles where I can keep learning, building, and sharpening my skills.",
+];
+
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.11,
+      delayChildren: 0.08,
+    },
+  },
 };
 
-export default function SectionWindow({
-  sectionId,
-  onClose,
-  onOpenProject,
-}) {
-  if (!sectionId) return null;
+const itemVariants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 260, damping: 22 },
+  },
+};
+
+export default function SectionWindow({ sectionId, onClose, onOpenProject }) {
+  const [isMaximized, setIsMaximized] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  const [selectedChip, setSelectedChip] = useState("Building with AI");
+
+  const windowTitleMap = {
+    about: "About Me — Samia Akhter",
+    education: "Education",
+    skills: "Skills",
+    projects: "All Projects",
+    experience: "Experience",
+    resume: "Resume",
+    contact: "Contact Me",
+  };
+
+  const title = windowTitleMap[sectionId] || "Section Window";
 
   return (
     <motion.div
-      key={sectionId}
-      initial={{ opacity: 0, scale: 0.95, y: 14 }}
+      initial={{ opacity: 0, scale: 0.94, y: 18 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: 14 }}
-      transition={{ duration: 0.22 }}
-      className="w-full max-w-3xl mx-auto rounded-[28px] bg-[#fffaf6]/90 backdrop-blur-2xl border border-[#b98681]/40 shadow-[0_24px_60px_rgba(44,40,39,0.15)] overflow-hidden"
+      exit={{ opacity: 0, scale: 0.95, y: 12 }}
+      transition={{ type: "spring", stiffness: 280, damping: 24 }}
+      className={`w-full ${
+        isMaximized ? "max-w-6xl" : "max-w-4xl"
+      } mx-auto rounded-[24px] bg-[#fffaf6]/70 backdrop-blur-2xl border border-white/85 shadow-[0_24px_64px_rgba(44,40,39,0.18),inset_0_1px_1px_rgba(255,255,255,0.9)] overflow-hidden transition-all duration-300`}
     >
-      {/* macOS Window Title Bar */}
-      <div className="h-10 px-4 flex items-center justify-between bg-[#f8f3ee]/95 border-b border-[#b98681]/25">
+      {/* macOS Traffic-Light Title Bar */}
+      <div className="h-10 px-4 flex items-center justify-between bg-white/55 border-b border-[#b98681]/20 select-none">
         <div className="flex items-center gap-2">
-          <button
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.18 }}
+            whileTap={{ scale: 0.88 }}
             onClick={onClose}
-            className="w-3 h-3 rounded-full bg-[#ff5f57] border border-black/10 hover:brightness-90 cursor-pointer"
-            title="Close Window"
+            aria-label="Close window"
+            title="Close"
+            className="w-3.5 h-3.5 rounded-full bg-[#ff5f56] border border-[#e0443e] shadow-2xs cursor-pointer"
           />
-          <span className="w-3 h-3 rounded-full bg-[#febc2e] border border-black/10" />
-          <span className="w-3 h-3 rounded-full bg-[#28c840] border border-black/10" />
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.18 }}
+            whileTap={{ scale: 0.88 }}
+            onClick={() => setIsMinimized((prev) => !prev)}
+            aria-label="Minimize or expand body"
+            title={isMinimized ? "Restore" : "Collapse"}
+            className="w-3.5 h-3.5 rounded-full bg-[#ffbd2e] border border-[#dea123] shadow-2xs cursor-pointer"
+          />
+          <motion.button
+            type="button"
+            whileHover={{ scale: 1.18 }}
+            whileTap={{ scale: 0.88 }}
+            onClick={() => setIsMaximized((prev) => !prev)}
+            aria-label="Toggle window width"
+            title={isMaximized ? "Normal size" : "Wider view"}
+            className="w-3.5 h-3.5 rounded-full bg-[#27c93f] border border-[#1aab29] shadow-2xs cursor-pointer"
+          />
         </div>
 
-        <span className="text-xs font-bold text-[#2c2827]">
-          {SECTION_TITLES[sectionId] || "Portfolio"}
+        <span
+          style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+          className="text-xs font-bold text-[#2c2827]/85 tracking-wide"
+        >
+          {title}
         </span>
 
         <button
+          type="button"
           onClick={onClose}
-          className="flex items-center gap-1 text-[11px] font-semibold text-[#5c514e] hover:text-[#2c2827] cursor-pointer"
+          className="text-[11px] font-bold text-[#b36c66] hover:underline cursor-pointer"
         >
-          <ArrowLeft className="w-3 h-3" /> Desktop
+          Back Home
         </button>
       </div>
 
-      {/* Section Content Body */}
-      <div className="p-6 sm:p-8 max-h-[68vh] overflow-y-auto space-y-5">
-        {sectionId === "about" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold">About Me</h2>
-            <p className="text-sm text-[#2c2827] leading-relaxed">
-              I’m <strong>{CONTACT_INFO.name}</strong>, a Computer Science &
-              Engineering undergraduate student passionate about building
-              full-stack web apps, intuitive UI/UX experiences, AI-powered
-              tools, and creative software.
-            </p>
-            <p className="text-sm text-[#5c514e] leading-relaxed">
-              From designing clean interfaces in Figma to shipping Next.js &
-              Python hackathon platforms, Java games, and ESP32 robotics
-              hardware, I enjoy turning ideas into polished, interactive
-              products.
-            </p>
-          </div>
-        )}
-
-        {sectionId === "education" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-[#c88a84]" /> Education
-            </h2>
-            <div className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/30 space-y-1">
-              <div className="flex flex-wrap justify-between gap-2">
-                <h3 className="font-bold text-base">
-                  B.Sc. in Computer Science & Engineering (CSE)
-                </h3>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f4d6d9]">
-                  2025 – Present
-                </span>
-              </div>
-              <p className="text-sm font-medium text-[#c88a84]">
-                East Delta University • Chattogram, Bangladesh
-              </p>
-              <p className="text-xs text-[#5c514e] pt-1">
-                Relevant Coursework: Data Structures & Algorithms, Object-Oriented
-                Programming (Java), Structured Programming (C/C++), Digital Logic
-                & Electrical Circuits.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {sectionId === "skills" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Code2 className="w-6 h-6 text-[#c88a84]" /> Technical Skills
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {[
-                {
-                  category: "Programming Languages",
-                  items: ["C", "C++", "Java", "Python", "JavaScript"],
-                },
-                {
-                  category: "Frontend & Web",
-                  items: ["Next.js", "React", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion"],
-                },
-                {
-                  category: "Backend, AI & Databases",
-                  items: ["Node.js", "FastAPI", "MongoDB", "Gemini API", "Machine Learning"],
-                },
-                {
-                  category: "Design & Hardware Tools",
-                  items: ["Figma", "Canva", "Adobe XD", "Git & GitHub", "ESP32 / Arduino", "Fusion 360"],
-                },
-              ].map((group) => (
-                <div
-                  key={group.category}
-                  className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25 space-y-2"
-                >
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-[#5c514e]">
-                    {group.category}
-                  </h3>
-                  <div className="flex flex-wrap gap-1.5">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className="px-2.5 py-1 rounded-lg bg-[#fffaf6] border border-[#b98681]/30 text-xs font-semibold"
-                      >
-                        {skill}
-                      </span>
-                    ))}
+      {/* Window Body */}
+      {!isMinimized && (
+        <div className="p-6 sm:p-8 space-y-6">
+          {sectionId === "about" ? (
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+              className="space-y-6"
+            >
+              {/* Header Banner with Portrait + Unique Cute Ribbon Animation */}
+              <motion.div
+                variants={itemVariants}
+                className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-5 pb-5 border-b border-[#b98681]/20"
+              >
+                <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                  <div className="relative">
+                    <motion.img
+                      src="/images/sam.jpg"
+                      alt="Samia Akhter"
+                      whileHover={{ rotate: [-2, 2, 0], scale: 1.04 }}
+                      transition={{ duration: 0.35 }}
+                      className="w-20 h-20 rounded-2xl object-cover border-2 border-white shadow-md"
+                    />
+                    <motion.span
+                      aria-hidden="true"
+                      animate={{
+                        y: [0, -5, 0],
+                        rotate: [-6, 6, -6],
+                      }}
+                      transition={{
+                        duration: 2.8,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className="absolute -top-2.5 -right-2.5 px-1.5 py-0.5 rounded-full bg-white/85 border border-white text-[11px] shadow-xs select-none"
+                    >
+                      🎀
+                    </motion.span>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
-        {sectionId === "projects" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <FolderGit2 className="w-6 h-6 text-[#c88a84]" /> Featured Projects
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              {DOCK_PROJECTS.map((proj) => (
-                <button
-                  key={proj.id}
-                  onClick={() => onOpenProject(proj)}
-                  className="flex items-start gap-3.5 p-4 rounded-2xl bg-[#f8f3ee] hover:bg-[#f4d6d9]/50 border border-[#b98681]/30 text-left transition cursor-pointer"
-                >
-                  <img
-                    src={proj.icon}
-                    alt={proj.title}
-                    className="w-12 h-12 rounded-[22.5%] object-cover border border-white shadow-xs shrink-0"
-                  />
-                  <div className="min-w-0">
-                    <h3 className="font-bold text-sm">{proj.title}</h3>
-                    <p className="text-xs text-[#5c514e] line-clamp-2 mt-0.5">
-                      {proj.tagline}
+                  <div>
+                    <h1
+                      style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                      className="text-2xl sm:text-3xl font-black text-[#2c2827]"
+                    >
+                      Samia Akhter
+                    </h1>
+                    <p className="text-xs sm:text-sm font-semibold text-[#b36c66] mt-0.5">
+                      2nd-Year CSE Student • AI Builds, Cozy Games &amp; Robotics
+                    </p>
+                    <p className="inline-flex items-center gap-1 text-xs text-[#5c514e] mt-1">
+                      <MapPin className="w-3.5 h-3.5 text-[#c88a84]" />
+                      <span>{CONTACT_INFO.location}</span>
                     </p>
                   </div>
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {sectionId === "experience" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Briefcase className="w-6 h-6 text-[#c88a84]" /> Experience & Hackathons
-            </h2>
-            <div className="space-y-3">
-              <div className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25">
-                <h3 className="font-bold text-sm">
-                  Hackathon Competitor & Full-Stack Builder
-                </h3>
-                <p className="text-xs text-[#c88a84] font-semibold">
-                  HACK THE VIBE 2026 & AI Engineering Hackathons
-                </p>
-                <p className="text-xs text-[#5c514e] mt-1 leading-relaxed">
-                  Built and shipped rapid full-stack and AI applications including
-                  Onkur. and DengueSense under tight competition deadlines.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25">
-                <h3 className="font-bold text-sm">
-                  UI/UX Designer & Independent Developer
-                </h3>
-                <p className="text-xs text-[#c88a84] font-semibold">
-                  Behance • GitHub • Freelance & Academic Projects
-                </p>
-                <p className="text-xs text-[#5c514e] mt-1 leading-relaxed">
-                  Designed end-to-end mobile and web case studies (Cravya,
-                  Watheefa Qatar) and developed interactive software & hardware
-                  prototypes.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {sectionId === "certifications" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Award className="w-6 h-6 text-[#c88a84]" /> Certifications
-            </h2>
-            <div className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25 text-sm text-[#5c514e]">
-              Add your completed online courses, workshops, or technical
-              certifications here (e.g., Web Development, Python, UI/UX, or AI
-              certificates).
-            </div>
-          </div>
-        )}
-
-        {sectionId === "honors" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Trophy className="w-6 h-6 text-[#c88a84]" /> Honors & Awards
-            </h2>
-            <div className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25 space-y-1">
-              <h3 className="font-bold text-sm">
-                Hackathon & Competitive Programming Milestones
-              </h3>
-              <p className="text-xs text-[#5c514e]">
-                Highlight your hackathon recognitions, merit scholarships, or
-                competitive coding achievements here.
-              </p>
-            </div>
-          </div>
-        )}
-
-        {sectionId === "resume" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <FileText className="w-6 h-6 text-[#c88a84]" /> Resume
-            </h2>
-            <p className="text-sm text-[#5c514e]">
-              Drop your PDF resume inside <code className="px-1.5 py-0.5 rounded bg-[#f8f3ee]">public/resume.pdf</code> to enable one-click viewing and downloading!
-            </p>
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2c2827] text-white text-xs font-semibold hover:opacity-90 transition"
-            >
-              Open Resume PDF <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        )}
-
-        {sectionId === "languages" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Languages className="w-6 h-6 text-[#c88a84]" /> Languages
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {[
-                { lang: "English", level: "Fluent / Professional" },
-                { lang: "Bengali", level: "Native" },
-                { lang: "Arabic / Hindi", level: "Conversational" },
-              ].map((item) => (
-                <div
-                  key={item.lang}
-                  className="p-4 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/25"
-                >
-                  <h3 className="font-bold text-sm">{item.lang}</h3>
-                  <p className="text-xs text-[#5c514e] mt-0.5">{item.level}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
 
-        {sectionId === "contact" && (
-          <div className="space-y-4">
-            <h2 className="font-display text-2xl font-bold flex items-center gap-2">
-              <Mail className="w-6 h-6 text-[#c88a84]" /> Contact Me
-            </h2>
-            <p className="text-sm text-[#5c514e]">
-              I’m currently open to software engineering, frontend, UI/UX, and
-              AI internships or roles. Reach out anytime!
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <a
-                href={`mailto:${CONTACT_INFO.email}`}
-                className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#f8f3ee] hover:bg-[#f4d6d9]/60 border border-[#b98681]/30 font-semibold transition"
-              >
-                <Mail className="w-4 h-4 text-[#c88a84]" />
-                <span>{CONTACT_INFO.email}</span>
-              </a>
-              <div className="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#f8f3ee] border border-[#b98681]/30 font-semibold">
-                <MapPin className="w-4 h-4 text-[#c88a84]" />
-                <span>{CONTACT_INFO.location}</span>
+                {/* Live Genesis Competition Spotlight Pill */}
+                <motion.div
+                  animate={{
+                    boxShadow: [
+                      "0 0 0 0 rgba(200, 138, 132, 0.35)",
+                      "0 0 0 8px rgba(200, 138, 132, 0)",
+                    ],
+                  }}
+                  transition={{ duration: 2.2, repeat: Infinity }}
+                  className="px-3.5 py-2 rounded-2xl bg-white/65 border border-white text-left max-w-xs"
+                >
+                  <div className="flex items-center gap-1.5 text-[11px] font-black text-[#b36c66]">
+                    <span className="w-2 h-2 rounded-full bg-rose-400 animate-ping" />
+                    <span>CURRENTLY PREPPING: GENESIS</span>
+                  </div>
+                  <p className="text-xs text-[#2c2827] mt-0.5 leading-snug">
+                    Designing the body shell for my soccer &amp; sumo bot ahead
+                    of competition!
+                  </p>
+                </motion.div>
+              </motion.div>
+
+              {/* Staggered Paragraphs */}
+              <div className="space-y-4">
+                {ABOUT_PARAGRAPHS.map((para, idx) => (
+                  <motion.p
+                    key={idx}
+                    variants={itemVariants}
+                    className="text-sm sm:text-[15px] text-[#2c2827] leading-relaxed"
+                  >
+                    {para}
+                  </motion.p>
+                ))}
+
+                {/* Cute Sign-off Line */}
+                <motion.div
+                  variants={itemVariants}
+                  className="pt-1 flex items-center justify-between flex-wrap gap-3"
+                >
+                  <motion.p
+                    animate={{ x: [0, 3, 0] }}
+                    transition={{
+                      duration: 3.2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="font-display italic text-base sm:text-lg font-semibold text-[#b36c66]"
+                  >
+                    Currently learning, building, experimenting, and always
+                    excited about what&apos;s next ˚.🎀༘⋆
+                  </motion.p>
+                </motion.div>
               </div>
-              <a
-                href={CONTACT_INFO.github}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-2xl bg-[#2c2827] text-white font-semibold hover:opacity-90 transition"
+
+              {/* Staggered Interactive Interest & Hobby Chips */}
+              <motion.div variants={itemVariants} className="space-y-2.5 pt-2">
+                <p className="text-xs font-black uppercase tracking-wider text-[#5c514e]">
+                  Interests, Builds &amp; Cozy Side-Quests
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {INTEREST_CHIPS.map((chip) => {
+                    const Icon = chip.icon;
+                    const active = selectedChip === chip.label;
+                    return (
+                      <motion.button
+                        key={chip.label}
+                        type="button"
+                        variants={itemVariants}
+                        whileHover={{ scale: 1.06, rotate: [-1.5, 1.5, 0] }}
+                        whileTap={{ scale: 0.94 }}
+                        transition={{ type: "spring", stiffness: 360, damping: 18 }}
+                        onClick={() => setSelectedChip(chip.label)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border transition cursor-pointer ${
+                          chip.tint
+                        } ${
+                          active
+                            ? "border-[#2c2827]/40 ring-2 ring-white/90 shadow-xs"
+                            : "border-white/70 opacity-90 hover:opacity-100"
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{chip.label}</span>
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </motion.div>
+
+              {/* Quick Resume Action Strip */}
+              <motion.div
+                variants={itemVariants}
+                className="pt-3 border-t border-[#b98681]/20 flex flex-wrap items-center justify-between gap-3"
               >
-                <span>GitHub (@saamiaaa)</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <a
-                href={CONTACT_INFO.behance}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center justify-between p-3.5 rounded-2xl bg-[#c88a84] text-white font-semibold hover:opacity-90 transition"
+                <span className="text-xs text-[#5c514e]">
+                  Want to see my full background and experience?
+                </span>
+                <div className="flex items-center gap-2">
+                  <motion.a
+                    href={encodeURI("/Samia Akhter Resume.pdf")}
+                    download="Samia Akhter Resume.pdf"
+                    whileHover={{ scale: 1.04, y: -1 }}
+                    whileTap={{ scale: 0.96 }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2c2827] text-white text-xs font-bold cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5 text-[#f5cfc3]" />
+                    <span>Download Resume</span>
+                  </motion.a>
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.04, y: -1 }}
+                    whileTap={{ scale: 0.96 }}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/70 border border-white text-[#2c2827] text-xs font-bold cursor-pointer"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-[#c88a84]" />
+                    <span>Back to Landing</span>
+                  </motion.button>
+                </div>
+              </motion.div>
+            </motion.div>
+          ) : (
+            <div className="py-8 text-center space-y-3">
+              <p className="text-sm font-bold text-[#2c2827]">
+                {title} window is ready for your custom details next!
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="px-4 py-2 rounded-xl bg-[#2c2827] text-white text-xs font-bold cursor-pointer"
               >
-                <span>Behance Portfolio</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+                Return to Landing Page
+              </button>
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      )}
     </motion.div>
   );
 }
