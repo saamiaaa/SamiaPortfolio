@@ -27,6 +27,7 @@ import {
   ChevronRight,
   FolderKanban,
   Calendar,
+  Languages,
 } from "lucide-react";
 import { CONTACT_INFO } from "@/data/portfolioData";
 
@@ -62,6 +63,24 @@ const SCHOOL_HIGHLIGHTS = [
   "Debate Winner — UN Veto Power",
   "Writing Section Editor — School Magazine",
   "Active in Diverse Cultural Competitions",
+];
+
+const LANGUAGES_LIST = [
+  {
+    language: "Bengali",
+    proficiency: "Native",
+    badgeTint: "bg-[#d9efe6]/85 text-[#2e6b54] border-[#b7e0cf]",
+  },
+  {
+    language: "English",
+    proficiency: "Fluent / Professional",
+    badgeTint: "bg-[#ead7f5]/85 text-[#6d3e8a] border-[#d8ccf2]",
+  },
+  {
+    language: "Hindi",
+    proficiency: "Conversational",
+    badgeTint: "bg-[#fae1c8]/85 text-[#8a5124] border-[#f2cfa8]",
+  },
 ];
 
 const DEVICON_BASE = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons";
@@ -192,7 +211,7 @@ const PROJECTS_DATA = [
     title: "DengueSense AI",
     category: "AI / ML Web Prediction System",
     filterKey: "ai-web",
-    date: "EDU AI Engineering Hackathon 2026",
+    date: "Nov 2026",
     accentTag: "Hackathon • Top 30 of ~70 Teams",
     accentBadgeClass: "bg-[#d9efe6]/90 text-[#2e6b54] border-[#b7e0cf]",
     images: [
@@ -225,7 +244,7 @@ const PROJECTS_DATA = [
     title: "Onkur.",
     category: "Full-Stack & AI Student Platform",
     filterKey: "ai-web",
-    date: "Hack the Vibe 2026 by Code-ArenaX",
+    date: "Hack the Vibe Hackathon",
     accentTag: "Solo Hackathon Build",
     accentBadgeClass: "bg-[#fae1c8]/90 text-[#8a5124] border-[#f2cfa8]",
     images: [
@@ -306,6 +325,39 @@ const PROJECT_FILTERS = [
   { id: "design", label: "UX/UI Design" },
   { id: "ai-web", label: "AI & Web Apps" },
   { id: "robotics-games", label: "Robotics & Games" },
+];
+
+const CONTACT_LINKS = [
+  {
+    label: "Email",
+    value: CONTACT_INFO.email,
+    href: `mailto:${CONTACT_INFO.email}`,
+    badge: "✉️",
+  },
+  {
+    label: "GitHub",
+    value: CONTACT_INFO.github,
+    href: CONTACT_INFO.github,
+    badge: "💻",
+  },
+  {
+    label: "LinkedIn",
+    value: CONTACT_INFO.linkedin,
+    href: CONTACT_INFO.linkedin,
+    badge: "💼",
+  },
+  {
+    label: "Behance",
+    value: CONTACT_INFO.behance,
+    href: CONTACT_INFO.behance,
+    badge: "🎨",
+  },
+  {
+    label: "itch.io",
+    value: CONTACT_INFO.itchio,
+    href: CONTACT_INFO.itchio,
+    badge: "🕹️",
+  },
 ];
 
 function SkillLogoBadge({ item }) {
@@ -517,7 +569,6 @@ function FullscreenPhotoModal({ lightbox, onClose, onNavigate }) {
         onClick={(e) => e.stopPropagation()}
         className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-3xl bg-[#fffaf6] border border-white/90 shadow-2xl overflow-hidden"
       >
-        {/* Top Bar */}
         <div className="flex items-center justify-between gap-4 px-5 py-3.5 bg-white/80 border-b border-[#b98681]/20">
           <div className="min-w-0">
             <span className="text-[11px] font-black uppercase tracking-wider text-[#b36c66]">
@@ -546,7 +597,6 @@ function FullscreenPhotoModal({ lightbox, onClose, onNavigate }) {
           </div>
         </div>
 
-        {/* Full Image Stage */}
         <div className="relative flex-1 min-h-[280px] sm:min-h-[420px] flex items-center justify-center bg-[#f6ece6] p-3 sm:p-6 overflow-auto">
           <img
             src={currentPhoto.src}
@@ -576,7 +626,6 @@ function FullscreenPhotoModal({ lightbox, onClose, onNavigate }) {
           )}
         </div>
 
-        {/* Multi-image Strip if Project Has Multiple Photos */}
         {hasMultiple && (
           <div className="flex items-center justify-center gap-2.5 px-4 py-3 bg-white/85 border-t border-[#b98681]/20 overflow-x-auto">
             {project.images.map((img, idx) => (
@@ -624,7 +673,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
       className="group rounded-3xl border border-[#e6d5cf] bg-gradient-to-br from-white/80 via-[#fffaf7]/75 to-[#fdf1ec]/70 backdrop-blur-xl p-5 sm:p-6 shadow-[0_12px_34px_rgba(44,40,39,0.07)] transition-shadow hover:shadow-[0_18px_42px_rgba(179,108,102,0.14)]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left / Visual Gallery Column */}
         <div className="lg:col-span-5 space-y-2.5">
           <div
             onClick={() => onOpenLightbox(project, activeImgIdx)}
@@ -661,7 +709,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
             </button>
           </div>
 
-          {/* Thumbnails Strip for Projects with Multiple Photos */}
           {project.images.length > 1 && (
             <div className="flex items-center gap-2">
               {project.images.map((img, idx) => (
@@ -686,7 +733,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
           )}
         </div>
 
-        {/* Right / Project Story & Details Column */}
         <div className="lg:col-span-7 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
@@ -718,7 +764,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
             {project.summary}
           </p>
 
-          {/* Key Highlights / Mechanics */}
           <ul className="space-y-1.5">
             {project.highlights.map((point) => (
               <li
@@ -733,7 +778,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
             ))}
           </ul>
 
-          {/* Tech / Tools Pills */}
           <div className="flex flex-wrap gap-1.5 pt-0.5">
             {project.techStack.map((tech) => (
               <span
@@ -745,7 +789,6 @@ function ProjectShowcaseCard({ project, index, onOpenLightbox }) {
             ))}
           </div>
 
-          {/* Action Links */}
           {project.links.length > 0 && (
             <div className="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[#b98681]/20">
               {project.links.map((link) => (
@@ -823,6 +866,7 @@ export default function SectionWindow({ sectionId, onClose }) {
     about: "About Me — Samia Akhter",
     education: "Education — Academic Journey",
     skills: "Skills & Toolkit",
+    languages: "Languages",
     projects: "Project Atelier — Curated Works",
     experience: "Experience",
     resume: "Resume",
@@ -858,7 +902,6 @@ export default function SectionWindow({ sectionId, onClose }) {
             : "rounded-[24px] bg-[#fffaf6]/70 backdrop-blur-2xl border border-white/85 shadow-[0_24px_64px_rgba(44,40,39,0.18),inset_0_1px_1px_rgba(255,255,255,0.9)]"
         }`}
       >
-        {/* Top Header Bar: Studio Ribbon for Projects, Traffic Lights for Classic Windows */}
         {isProjectAtelier ? (
           <div className="px-5 sm:px-7 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[#fde2ea]/65 via-white/70 to-[#ead7f5]/65 border-b border-[#b98681]/20">
             <div className="flex items-center gap-2.5">
@@ -945,7 +988,6 @@ export default function SectionWindow({ sectionId, onClose }) {
           </div>
         )}
 
-        {/* Window Body */}
         {!isMinimized && (
           <div className="p-6 sm:p-8 space-y-6">
             {sectionId === "about" && (
@@ -1386,6 +1428,61 @@ export default function SectionWindow({ sectionId, onClose }) {
               </motion.div>
             )}
 
+            {sectionId === "languages" && (
+              <motion.div
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="space-y-6"
+              >
+                <motion.div
+                  variants={itemVariants}
+                  className="pb-4 border-b border-[#b98681]/20"
+                >
+                  <div className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#b36c66]">
+                    <Languages className="w-3.5 h-3.5" />
+                    <span>Spoken &amp; Written</span>
+                  </div>
+                  <h1
+                    style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                    className="text-2xl sm:text-3xl font-black text-[#2c2827] mt-0.5"
+                  >
+                    Languages
+                  </h1>
+                </motion.div>
+
+                <motion.div
+                  variants={itemVariants}
+                  className="grid grid-cols-1 sm:grid-cols-3 gap-3.5"
+                >
+                  {LANGUAGES_LIST.map((item) => (
+                    <div
+                      key={item.language}
+                      className={`p-4 rounded-2xl border backdrop-blur-xl shadow-2xs ${item.badgeTint}`}
+                    >
+                      <div
+                        style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+                        className="text-base font-black text-[#2c2827]"
+                      >
+                        {item.language}
+                      </div>
+                      <div className="text-xs font-bold mt-1">
+                        {item.proficiency}
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+
+                <motion.div
+                  variants={itemVariants}
+                  className="p-4 rounded-2xl bg-white/65 border border-white/85 text-xs sm:text-sm font-semibold text-[#2c2827]"
+                >
+                  Scored <span className="font-black text-[#b36c66]">7.5</span> on
+                  the IELTS exam in <span className="font-black">2023</span>.
+                </motion.div>
+              </motion.div>
+            )}
+
             {sectionId === "projects" && (
               <motion.div
                 variants={containerVariants}
@@ -1393,7 +1490,6 @@ export default function SectionWindow({ sectionId, onClose }) {
                 animate="visible"
                 className="space-y-6"
               >
-                {/* Atelier Intro Header */}
                 <motion.div
                   variants={itemVariants}
                   className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#b98681]/25"
@@ -1414,7 +1510,6 @@ export default function SectionWindow({ sectionId, onClose }) {
                     </p>
                   </div>
 
-                  {/* Filter Track Pills with Shared Layout Pill */}
                   <div className="flex flex-wrap gap-1.5 p-1 rounded-2xl bg-white/65 border border-white">
                     {PROJECT_FILTERS.map((tab) => {
                       const active = projectFilter === tab.id;
@@ -1441,7 +1536,6 @@ export default function SectionWindow({ sectionId, onClose }) {
                   </div>
                 </motion.div>
 
-                {/* Curated Project Entries */}
                 <AnimatePresence mode="popLayout">
                   <motion.div layout className="space-y-6">
                     {visibleProjects.map((project, index) => (
@@ -1541,6 +1635,7 @@ export default function SectionWindow({ sectionId, onClose }) {
             {sectionId !== "about" &&
               sectionId !== "education" &&
               sectionId !== "skills" &&
+              sectionId !== "languages" &&
               sectionId !== "projects" &&
               sectionId !== "contact" && (
                 <div className="py-8 text-center space-y-3">
@@ -1560,7 +1655,6 @@ export default function SectionWindow({ sectionId, onClose }) {
         )}
       </motion.div>
 
-      {/* Full-Window Lightbox Modal for Project Images */}
       <AnimatePresence>
         {lightbox && (
           <FullscreenPhotoModal
